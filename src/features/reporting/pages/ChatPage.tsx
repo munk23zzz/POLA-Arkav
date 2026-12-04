@@ -33,6 +33,7 @@ export function Chat({
           ? Flower2
           : HeartHandshake;
   const [text, setText] = useState("");
+  const [attachmentsOpen, setAttachmentsOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState(false);
   const [simulate, setSimulate] = useState(false);
@@ -309,6 +310,7 @@ export function Chat({
             </label>
             <textarea
               id="chat-message"
+              aria-describedby="chat-composer-hint"
               maxLength={4000}
               placeholder="Tulis pesan Anda…"
               value={text}
@@ -320,20 +322,22 @@ export function Chat({
                 }
               }}
             />
-            <div className={classes("composer-tools")}>
-              <details className={classes("chat-attachments")}>
-                <summary>
-                  <ImagePlus size={16} />
-                  Lampiran foto {draft.photos.length > 0 && `(${draft.photos.length})`}
-                </summary>
-                <Upload draft={draft} setDraft={setDraft} />
-              </details>
-            </div>
-            <div className={classes("composer-bottom")}>
-              <span>Enter kirim · Shift + Enter baris baru</span>
-              <button className={classes("primary")} disabled={!text.trim() || busy}>
+            <p id="chat-composer-hint" className={classes("composer-hint")} role="status">
+              {busy ? "Tunggu balasan sebelum mengirim lagi." : !text.trim()
+                ? "Tulis pesan dulu untuk mengirim."
+                : <><span className={classes("keyboard-hint")}>Enter kirim · Shift + Enter baris baru</span><span className={classes("touch-hint")}>Ketuk Kirim pesan saat siap.</span></>}
+            </p>
+            <div className={classes("composer-actions")}>
+              <button type="button" aria-expanded={attachmentsOpen} aria-controls="chat-attachments"
+                onClick={() => setAttachmentsOpen(!attachmentsOpen)}>
+                <ImagePlus size={17} /> Lampiran foto{draft.photos.length > 0 && ` (${draft.photos.length})`}
+              </button>
+              <button type="submit" className={classes("primary")} disabled={!text.trim() || busy}>
                 Kirim pesan <ArrowUp size={17} />
               </button>
+            </div>
+            <div id="chat-attachments" className={classes("attachment-tray")} hidden={!attachmentsOpen}>
+              <Upload draft={draft} setDraft={setDraft} />
             </div>
           </form>
           <p className={classes("composer-note")}>

@@ -1,7 +1,7 @@
 .portal {
   width: min(1120px, calc(100% - 32px));
   margin: auto;
-  padding: clamp(32px, 5vw, 72px) 0;
+  padding: clamp(24px, 3.5vw, 48px) 0;
   color: var(--ink);
 }
 .portal header {
@@ -23,8 +23,8 @@
 }
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 40px);
   align-items: start;
 }
 .intake {
@@ -53,7 +53,7 @@
 .portal textarea {
   display: block;
   width: 100%;
-  min-height: 116px;
+  min-height: 140px;
   margin: 8px 0 16px;
   resize: vertical;
 }
@@ -80,10 +80,11 @@
   margin-top: 8px;
 }
 .process {
-  padding: 16px 0;
+  padding: 8px 0;
 }
 .process ol {
-  padding-left: 24px;
+  margin: 16px 0 0;
+  padding-left: 22px;
 }
 .process li {
   padding: 8px 0 8px 8px;
@@ -104,6 +105,10 @@
   display: block;
   margin-bottom: 4px;
 }
+.portal .hint { font-size: .875rem; margin-top: 4px; }
+.tracking { margin-top: 12px; padding: 16px 20px 10px; background: color-mix(in srgb, var(--brand) 7%, var(--surface)); border-radius: var(--r-card); }
+.tracking h2 { font-size: 18px; margin: 0; }
+.actions { border-top: 1px solid var(--border); padding-top: 16px; }
 @media (max-width: 760px) {
   .columns {
     grid-template-columns: 1fr;

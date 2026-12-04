@@ -10,8 +10,7 @@ export function Home({ start }: { start: (text: string) => void }) {
       <header>
         <h1>Sampaikan pengaduan</h1>
         <p>
-          Ceritakan apa yang Anda ketahui, lalu periksa apa yang ingin Anda sertakan
-          sebelum mengirim aduan.
+          Mulai dari cerita singkat atau isi formulir sendiri. Anda dapat meninjau aduan sebelum mengirimnya.
         </p>
       </header>
       <div className={styles.columns}>
@@ -20,7 +19,7 @@ export function Home({ start }: { start: (text: string) => void }) {
             <MessageSquare aria-hidden="true" />
             Mulai dengan cerita
           </h2>
-          <p>Percakapan dengan asisten simulasi belum menjadi aduan terdaftar.</p>
+          <p>Asisten simulasi membantu menyusun cerita Anda. Percakapan ini belum menjadi aduan terdaftar.</p>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -28,7 +27,9 @@ export function Home({ start }: { start: (text: string) => void }) {
             }}
           >
             <label htmlFor="initial-story">Cerita awal Anda</label>
+            <p id="story-hint" className={styles.hint}>Gunakan data fiktif saja, tanpa nama atau kontak asli.</p>
             <textarea
+              aria-describedby="story-hint"
               id="initial-story"
               maxLength={4000}
               value={story}
@@ -54,7 +55,7 @@ export function Home({ start }: { start: (text: string) => void }) {
             Coba cerita demo
           </button>
         </section>
-        <aside className={styles.process}>
+        <aside className={styles.process} aria-label="Panduan dan pelacakan">
           <h2>Proses pengaduan</h2>
           <ol>
             <li>
@@ -68,17 +69,20 @@ export function Home({ start }: { start: (text: string) => void }) {
               </p>
             </li>
             <li>
-              <strong>Ikuti keputusan</strong>
+              <strong>Simpan bukti pengiriman</strong>
               <p>
-                Setelah dikirim, gunakan nomor referensi dan kode akses untuk melihat
-                pembaruan.
+                Simpan nomor referensi dan kode akses untuk memeriksa perkembangan aduan.
               </p>
             </li>
           </ol>
+          <NavLink to="/user/cara-melapor">Baca cara melapor</NavLink>
+          <section className={styles.tracking}>
+          <h2>Sudah mengirim aduan?</h2>
           <NavLink to="/user/riwayat">
             <Search size={16} />
             Lacak aduan
           </NavLink>
+          </section>
         </aside>
       </div>
       <footer>
@@ -87,7 +91,6 @@ export function Home({ start }: { start: (text: string) => void }) {
           Gunakan data fiktif saja. Demo lokal ini tidak meneruskan aduan ke lembaga,
           petugas manusia, atau layanan darurat.
         </p>
-        <NavLink to="/user/cara-melapor">Baca cara melapor</NavLink>
       </footer>
     </div>
   );
