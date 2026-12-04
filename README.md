@@ -1,5 +1,7 @@
 # POLA-Arkav
 
+**Demo publik:** https://munk23zzz.github.io/POLA-Arkav/ — data sintetis, tanpa backend, bukan layanan produksi. Deploy otomatis dari `main` melalui GitHub Actions (`.github/workflows/pages.yml`).
+
 Frontend POLA (Public Oversight & Complaint Intelligence Platform) — versi demo lokal. Bahasa antarmuka Indonesia, data sintetis.
 
 ---
