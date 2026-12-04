@@ -1,3 +1,9 @@
+# POLA-Arkav
+
+Frontend POLA (Public Oversight & Complaint Intelligence Platform) — versi demo lokal. Bahasa antarmuka Indonesia, data sintetis.
+
+---
+
 # POLA V4 — versi demo terbaru
 
 Acuan utama kini proposal Hackvidia 11 V4. Baca [PRD V4](docs/PRD-FRONTEND-V4.md), [matriks fitur](docs/FEATURE-MATRIX-V4.md), [design system](docs/DESIGN-SYSTEM.md), dan [hasil QA V4](docs/QA-V4.md). Screenshot/laporan lama di bawah belum menggambarkan V4.
