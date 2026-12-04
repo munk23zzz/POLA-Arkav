@@ -58,7 +58,7 @@ button:disabled {
   background: var(--brand) !important;
   color: var(--surface) !important;
   border-color: var(--brand) !important;
-  border-radius: 999px;
+  border-radius: var(--r-field);
 }
 
 .primary:hover {
@@ -161,7 +161,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--info);
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
 

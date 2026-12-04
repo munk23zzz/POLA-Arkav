@@ -7,3 +7,6 @@ playwright-report/
 # bukti tangkapan layar besar disimpan di arsip, bukan git
 docs/refs/
 docs/qa-v3/evidence/
+
+# artefak bukti lokal (bukan sumber)
+artifacts/

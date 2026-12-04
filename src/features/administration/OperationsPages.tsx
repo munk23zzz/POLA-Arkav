@@ -139,7 +139,7 @@ export function AssignmentPage() {
               <strong>
                 {
                   reports.filter(
-                    (c) => (c.assignee ?? "Nadia") === n && c.status !== "Ditutup",
+                    (c) => (c.assignee || "Belum ditugaskan") === n && c.status !== "Ditutup",
                   ).length
                 }{" "}
                 aktif
@@ -157,9 +157,10 @@ export function AuditPage() {
   const { audit } = useWorkspace();
   const [query, setQuery] = useState("");
   const rows = [
-    ...visibleCases(role, reports).flatMap((c) =>
+    ...visibleCases(role, reports).filter(c => role !== "petugas" || c.assignee === "Nadia").flatMap((c) =>
       (c.audit ?? []).map((a) => ({ ...a, reference: c.reference })),
     ),
+    ... (role === "teknis" ? audit.filter(a => ["Status akun diubah","Konfigurasi disimpan"].includes(a.title)).map(a => ({title:a.title,date:a.date,reference:"Administrasi",actor:"Admin teknis",note:""})) : []),
     ...(role === "supervisor"
       ? audit.map((a) => ({ ...a, reference: "Workspace", actor: "Supervisor" }))
       : []),
@@ -169,7 +170,7 @@ export function AuditPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Jejak aktivitas"
+        title={role === "teknis" ? "Jejak administratif" : "Jejak aktivitas"}
         description="Tinjau siapa melakukan apa dan alasan di baliknya. Catatan internal ini tidak tampil di portal pelapor."
       />
       <label>

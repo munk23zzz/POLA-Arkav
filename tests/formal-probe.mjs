@@ -1,0 +1,8 @@
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import {writeFileSync} from 'node:fs';
+const origin='http://127.0.0.1:5187', out='docs/qa-formal/', browser=await chromium.launch(), rows=[];
+try {for(const view of ['portal','chat','queue','detail']) {
+ const ctx=await browser.newContext({serviceWorkers:'block'});await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());const page=await ctx.newPage();await page.goto(origin+({portal:'/user',chat:'/user/chat',queue:'/admin',detail:'/admin'}[view]));
+ if(view==='queue'||view==='detail'){await page.getByRole('button',{name:/Masuk sebagai/}).click();await page.getByLabel('Cari aduan').waitFor();if(view==='detail')await page.getByRole('link',{name:'Tinjau POLA-DEMO-2026',exact:true}).click();}
+ for(const width of [320,390,1024,1280,1440,1600,1920]){await page.setViewportSize({width,height:900});await page.evaluate(()=>document.fonts.ready);const row={view,width,...await page.evaluate(()=>{const b=document.querySelector('[class*="_message_"][class*="_assistant_"]');const c=b&&getComputedStyle(b);return {overflow:document.documentElement.scrollWidth-innerWidth,bubbleContent:b?Math.round(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)):null};})};if(width===320||width===1440){const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();row.violations=a.violations.map(v=>({rule:v.id,targets:v.nodes.map(n=>n.target)}));await page.screenshot({path:`${out}${view}-${width}.png`});}rows.push(row);writeFileSync(out+'layout.json',JSON.stringify(rows,null,2));}await ctx.close();}}finally{await browser.close();}

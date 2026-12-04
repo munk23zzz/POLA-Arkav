@@ -117,9 +117,7 @@ main > section + section {
     grid-template-columns: 264px minmax(0, 1fr);
   }
 
-  .chat-panel .messages {
-    padding-inline: max(24px, calc((100% - 820px) / 2));
-  }
+
 
   [class*="_staff-detail-grid_"] {
     grid-template-columns: minmax(0, 920px) 340px;

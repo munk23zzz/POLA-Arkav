@@ -12,22 +12,12 @@ export function StaffDemoEntryPage({ enter }: { enter: () => void }) {
         <ShieldCheck size={32} />
       </span>
       <p>Workspace petugas · Demo</p>
-      <h1>
-        Di balik setiap aduan,
-        <br />
-        ada langkah yang berarti.
-      </h1>
+      <h1>Masuk ke ruang kerja</h1>
       <p>
         Jelajahi antrean, periksa cerita, dan simulasikan tindak lanjut. Seluruh data
         fiktif dan hanya tersimpan selama sesi ini.
       </p>
-      <div className={classes("staff-entry-person")}>
-        <span>NA</span>
-        <div>
-          <strong>Nadia Anindita</strong>
-          <small>Petugas demo · Unit pendampingan simulasi</small>
-        </div>
-      </div>
+
       <label style={{ display: "grid", gap: 8, margin: "20px 0" }}>
         Pilih peran demo
         <select

@@ -53,7 +53,7 @@ test("petugas ke pelapor: review, permintaan spesifik, jawaban, tindak lanjut da
     page.getByRole("heading", { name: "Pelengkapan diterima", exact: true }),
   ).toBeVisible();
   await route(page, "/admin/aduan/" + ref);
-  await page.getByRole("button", { name: "Pelengkapan", exact: false }).first().click();
+  await expect(page.getByRole("link", { name: "Ringkasan", exact: true })).toBeVisible();
   await expect(
     page.getByText("Belum ingat waktu tepatnya, sekitar minggu lalu.", { exact: true }),
   ).toBeVisible();
@@ -64,13 +64,13 @@ test("petugas ke pelapor: review, permintaan spesifik, jawaban, tindak lanjut da
   await page.getByLabel("Tindakan", { exact: true }).selectOption("status");
   await page.getByLabel("Status berikutnya").selectOption("Dalam tindak lanjut");
   await page
-    .getByLabel("Pesan untuk pelapor")
+    .getByLabel("Alasan perubahan (terlihat oleh pelapor)")
     .fill("Pendampingan sedang dikoordinasikan dalam simulasi.");
   await page.getByRole("button", { name: "Simpan status" }).click();
   await expect(page.locator(".staff-case-heading")).toContainText("Dalam tindak lanjut");
   await page.getByLabel("Status berikutnya").selectOption("Ditutup");
   await page
-    .getByLabel("Pesan untuk pelapor")
+    .getByLabel("Alasan perubahan (terlihat oleh pelapor)")
     .fill("Simulasi penanganan selesai setelah review.");
   await page.getByRole("button", { name: "Simpan status" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();

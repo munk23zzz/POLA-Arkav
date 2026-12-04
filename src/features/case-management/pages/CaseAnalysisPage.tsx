@@ -10,7 +10,7 @@ export function CaseAnalysis({ c }: { c: Complaint }) {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Pahami konteks sebelum menyimpulkan."
+        title="Analisis kasus"
         description={`${c.reference} · Ekstraksi sederhana dari data lingkungan ini, selalu membutuhkan pemeriksaan manusia.`}
       />
       <div className={s.grid}>
@@ -34,14 +34,14 @@ export function CaseAnalysis({ c }: { c: Complaint }) {
               {job.startsWith("Gagal") ? "Coba lagi" : "Susun analisis"}
             </button>
           </div>
-          <label style={{ display: "flex", alignItems: "center" }}>
+          <details><summary>Alat simulasi</summary><label style={{ display: "flex", alignItems: "center" }}>
             <input
               type="checkbox"
               checked={fail}
               onChange={(e) => setFail(e.target.checked)}
             />
             Simulasikan penyedia gagal
-          </label>
+          </label></details>
           <p role="status">{job}</p>
           {job === "Perlu review manusia" && (
             <>
@@ -98,7 +98,7 @@ export function FollowUpPage({ c }: { c: Complaint }) {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Ubah keputusan menjadi langkah."
+        title="Tindak lanjut"
         description={`${c.reference} · Catatan tindak lanjut internal. Tidak mengirim pesan atau rujukan ke pihak luar.`}
       />
       <div className={s.grid}>

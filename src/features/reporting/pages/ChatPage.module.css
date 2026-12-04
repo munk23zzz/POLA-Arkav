@@ -526,10 +526,7 @@ body:has(.chat-layout) :global(#main) {
   .chat-layout.content-shell {
     grid-template-columns: 260px minmax(0, 1fr);
   }
-  .chat-panel .messages {
-    padding-left: max(24px, calc((100% - 820px) / 2));
-    padding-right: max(24px, calc((100% - 820px) / 2));
-  }
+
 
 .chat-panel .chat-input-area {
     width: 944px;
@@ -620,3 +617,6 @@ body:has(.chat-layout) :global(#main) {
   text-align: right;
   line-height: 1.35;
 }
+
+@media(min-width:768px){.chat-layout .chat-panel .messages,.chat-layout .chat-panel .chat-input-area{box-sizing:border-box;width:min(100%,820px);margin-inline:auto;padding-inline:24px}}
+.chat-attachments summary{min-height:44px;border-radius:var(--r-field)}

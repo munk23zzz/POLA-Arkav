@@ -45,7 +45,7 @@ export function Staff(props: Props) {
   const nav = useNavigate();
   const { role } = useSessionState();
   const location = useLocation();
-  const scoped = visibleCases(role, props.reports);
+  const scoped = visibleCases(role, props.reports).filter(c => role !== "petugas" || c.assignee === "Nadia");
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState("reference");
   const { reference } = useParams();
@@ -82,7 +82,7 @@ export function Staff(props: Props) {
       <div className={classes("staff-main")}>
         <div className={classes("staff-topbar")}>
           <span>
-            Ruang petugas /{" "}
+            Ruang kerja /{" "}
             {reference
               ? "Detail aduan"
               : ({
@@ -97,7 +97,7 @@ export function Staff(props: Props) {
                 }[extension ?? ""] ?? "Antrean aduan")}
           </span>
         </div>
-        {panels[extension] ??
+        {role === "teknis" && extension && !["pengguna","pengaturan","audit","masuk"].includes(extension) ? <Forbidden /> : panels[extension] ??
           (role === "teknis" ? (
             reference ? (
               <Forbidden />
@@ -106,26 +106,7 @@ export function Staff(props: Props) {
             )
           ) : reference ? (
             c ? (
-              suffix === "temuan" ? (
-                c.reference === "POLA-DEMO-2026" ? (
-                  <FindingsPage />
-                ) : (
-                  <div className={ui.page}>
-                    <h1>Belum ada temuan untuk aduan ini</h1>
-                    <p>Fixture temuan tersedia pada SYN-001.</p>
-                  </div>
-                )
-              ) : suffix === "analisis" ? (
-                <CaseAnalysis c={c} />
-              ) : suffix === "tindak-lanjut" ? (
-                <FollowUpPage c={c} />
-              ) : (
-                <CaseDetail
-                  key={c.reference + (suffix ?? "")}
-                  c={c}
-                  update={props.update}
-                />
-              )
+              <CaseDetail key={c.reference} c={c} update={props.update} />
             ) : (
               <div className={classes("staff-empty")}>
                 <h1>Aduan tidak tersedia</h1>
@@ -139,8 +120,7 @@ export function Staff(props: Props) {
                 <div>
                   <h1>Antrean aduan</h1>
                   <span>
-                    Periksa informasi, tentukan langkah, dan jaga pelapor tetap mendapat
-                    kabar.
+                    {scoped.length} aduan dalam {role === "petugas" ? "penugasan Anda" : "unit Anda"}.
                   </span>
                 </div>
               </header>
@@ -148,11 +128,11 @@ export function Staff(props: Props) {
               <section className={classes("staff-queue")}>
                 <div className={classes("staff-queue-heading")}>
                   <div>
-                    <h2>Setiap cerita, ditinjau satu per satu.</h2>
-                    <p>Tinjau kelengkapan sebelum mengambil keputusan.</p>
+                    <h2>Daftar aduan</h2>
+                    <p>Cari berdasarkan referensi atau isi ringkasan.</p>
                   </div>
                   <span role="status" aria-live="polite" aria-atomic="true">
-                    {visible.length} aduan ·{" "}
+                    {visible.length} hasil ·{" "}
                     {visible.filter((r) => r.status !== "Ditutup").length} aktif ·{" "}
                     {visible.filter((r) => r.status === "Ditutup").length} ditutup
                   </span>

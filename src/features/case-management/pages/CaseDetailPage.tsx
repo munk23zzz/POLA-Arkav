@@ -1,3 +1,5 @@
+import {CaseAnalysis,FollowUpPage} from "./CaseAnalysisPage";
+import {FindingsPage} from "@/features/intelligence/IntelligencePages";
 import { useParams } from "react-router-dom";
 import ui from "@/features/administration/Workspace.module.css";
 import { type Complaint } from "@/entities/complaint/model/types";
@@ -21,7 +23,6 @@ export function CaseDetail({
 }) {
   const { role } = useSessionState();
   const { section } = useParams();
-  const [tab, setTab] = useState(section === "bukti" ? "Bukti" : "Ringkasan");
   return (
     <div className={classes("staff-detail")}>
       <NavLink className={classes("staff-back")} to="/admin">
@@ -32,8 +33,8 @@ export function CaseDetail({
         <div>
           <p>Detail aduan</p>
           <h1>{c.reference}</h1>
-          <span className={classes("staff-case-excerpt")}>{c.draft.story}</span>
-          <span>Ditangani oleh {c.assignee ?? "Nadia"} · Petugas</span>
+          <span className={classes("staff-case-excerpt")}>{c.draft.story.length > 140 ? c.draft.story.slice(0,137) + "…" : c.draft.story}</span>
+          <span>Penanggung jawab: {c.assignee || "Belum ditugaskan"}</span>
         </div>
         <span className={classes("staff-status-line")}>
           {c.status === "Perlu dilengkapi" ? (
@@ -49,45 +50,11 @@ export function CaseDetail({
         </span>
       </header>
       <nav className={ui.caseTabs} aria-label="Alur pemeriksaan">
-        <NavLink to={"/admin/aduan/" + c.reference} end>
-          Review aduan
-        </NavLink>
-        <NavLink to={"/admin/aduan/" + c.reference + "/bukti"}>Verifikasi bukti</NavLink>
-        <NavLink to={"/admin/aduan/" + c.reference + "/analisis"}>Analisis kasus</NavLink>
-        {(c.reference === "POLA-DEMO-2026" && role === "supervisor") && (
-          <NavLink to={"/admin/aduan/" + c.reference + "/temuan"}>Temuan SYN-001</NavLink>
-        )}
-        <NavLink to={"/admin/aduan/" + c.reference + "/tindak-lanjut"}>
-          Tindak lanjut
-        </NavLink>
+        {[["", "Ringkasan"],["bukti","Bukti"],["analisis","Analisis"],["tindak-lanjut","Tindak lanjut"],["riwayat","Riwayat"]].map(([path,label]) => <NavLink key={label} end to={`/admin/aduan/${c.reference}${path ? '/'+path : ''}`}>{label}</NavLink>)}
       </nav>
-      <div className={classes("staff-detail-grid")}>
-        <div className={classes("staff-document")}>
-          <div className={classes("staff-case-note")}>
-            <AlertCircle size={19} />
-            <p>
-              <strong>Periksa konteks sebelum mengambil langkah.</strong> Informasi yang
-              belum diketahui bukan penilaian atas kebenaran laporan. Tidak ada
-              klasifikasi risiko otomatis di lingkungan ini.
-            </p>
-          </div>
-          <div className={classes("staff-tabs")} role="group" aria-label="Bagian detail aduan">
-            {["Ringkasan", "Lampiran", "Pelengkapan", "Riwayat"].map((t) => (
-              <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
-                {t}
-                {t === "Pelengkapan" && (
-                  <span>{(c.responses?.length || 0) + (c.supplements?.length || 0)}</span>
-                )}
-              </button>
-            ))}
-          </div>
-          {tab === "Ringkasan" && <CaseNarrative c={c} />}
-          {tab === "Lampiran" && <EvidencePanel c={c} />}
-          {tab === "Pelengkapan" && <SupplementPanel c={c} />}
-          {tab === "Riwayat" && <AuditTimeline c={c} />}
-        </div>
-        <CaseActionPanel c={c} update={update} />
-      </div>
+      {section === 'analisis' ? <><CaseAnalysis c={c}/>{role === 'supervisor' && c.reference === 'POLA-DEMO-2026' && <NavLink to="/admin/temuan">Review temuan terkait</NavLink>}</> : section === 'temuan' && role === 'supervisor' && c.reference === 'POLA-DEMO-2026' ? <FindingsPage/> : section === 'tindak-lanjut' ? <FollowUpPage c={c}/> : <div className={classes("staff-detail-grid")}><div className={classes("staff-document")}>
+      {section === 'bukti' ? <EvidencePanel c={c}/> : section === 'riwayat' ? <AuditTimeline c={c}/> : !section ? <><CaseNarrative c={c}/><SupplementPanel c={c}/></> : <p>Bagian tidak tersedia.</p>}
+      </div><CaseActionPanel c={c} update={update}/></div>}
     </div>
   );
 }

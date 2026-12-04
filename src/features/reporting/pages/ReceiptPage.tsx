@@ -15,10 +15,8 @@ export function Receipt({
   const nav = useNavigate();
   async function copy() {
     try {
-      await navigator.clipboard.writeText(
-        `Nomor referensi: ${report.reference}\nKode pemulihan: ${report.code}`,
-      );
-      notify("Informasi akses disalin.");
+      await navigator.clipboard.writeText(report.reference);
+      notify("Nomor referensi disalin.");
     } catch {
       notify("Belum dapat menyalin. Tampilkan kode dan salin secara manual.");
     }
@@ -55,14 +53,14 @@ export function Receipt({
         </label>
         <button className={classes("full")} onClick={copy}>
           <Copy size={16} />
-          Salin informasi akses
+          Salin nomor referensi
         </button>
       </div>
       <div className={classes("soft-note")}>
         <LockKeyhole size={18} />
         <span>
-          Kode adalah rahasia akses, berbeda dari nomor referensi. Simpan di tempat yang
-          hanya dapat Anda akses. Reload menghapus aduan baru pada demo ini.
+          Nomor referensi mengenali aduan, tetapi tidak membuka detail sendiri. Catat kode
+          pemulihan secara terpisah di tempat yang hanya dapat Anda akses.
         </span>
       </div>
       <button

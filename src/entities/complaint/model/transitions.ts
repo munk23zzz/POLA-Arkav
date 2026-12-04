@@ -14,6 +14,7 @@ export function createComplaint(
   return {
     reference: "POLA-DEMO-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
     code,
+    assignee: "Nadia", // Routage deterministik untuk sesi demo lokal.
     draft: structuredClone({ ...d, messages: transcript ? d.messages : [] }),
     status: "Diterima",
     events: [

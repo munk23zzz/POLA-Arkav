@@ -1,0 +1,186 @@
+[
+  {
+    "view": "portal",
+    "width": 320,
+    "overflow": 0,
+    "bubbleContent": null,
+    "violations": [
+      {
+        "rule": "scrollable-region-focusable",
+        "targets": [
+          [
+            [
+              "vite-error-overlay",
+              ".backdrop"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".message"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".frame"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".stack"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "view": "portal",
+    "width": 390,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "portal",
+    "width": 1024,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "portal",
+    "width": 1280,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "portal",
+    "width": 1440,
+    "overflow": 0,
+    "bubbleContent": null,
+    "violations": [
+      {
+        "rule": "scrollable-region-focusable",
+        "targets": [
+          [
+            [
+              "vite-error-overlay",
+              ".backdrop"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".stack"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "view": "portal",
+    "width": 1600,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "portal",
+    "width": 1920,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "chat",
+    "width": 320,
+    "overflow": 0,
+    "bubbleContent": null,
+    "violations": [
+      {
+        "rule": "scrollable-region-focusable",
+        "targets": [
+          [
+            [
+              "vite-error-overlay",
+              ".backdrop"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".message"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".frame"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".stack"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "view": "chat",
+    "width": 390,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "chat",
+    "width": 1024,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "chat",
+    "width": 1280,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "chat",
+    "width": 1440,
+    "overflow": 0,
+    "bubbleContent": null,
+    "violations": [
+      {
+        "rule": "scrollable-region-focusable",
+        "targets": [
+          [
+            [
+              "vite-error-overlay",
+              ".backdrop"
+            ]
+          ],
+          [
+            [
+              "vite-error-overlay",
+              ".stack"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "view": "chat",
+    "width": 1600,
+    "overflow": 0,
+    "bubbleContent": null
+  },
+  {
+    "view": "chat",
+    "width": 1920,
+    "overflow": 0,
+    "bubbleContent": null
+  }
+]

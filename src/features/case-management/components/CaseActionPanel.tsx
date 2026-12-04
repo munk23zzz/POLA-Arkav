@@ -25,20 +25,19 @@ export function CaseActionPanel({
   );
   const [note, setNote] = useState("");
   const [qs, setQs] = useState([""]);
-  const [status, setStatus] = useState<Complaint["status"]>(
-    c.status === "Diterima" ? "Sedang diperiksa" : "Dalam tindak lanjut",
-  );
+  const [status, setStatus] = useState<Complaint["status"] | "">("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [confirm, setConfirm] = useState(false);
   function perform() {
     try {
+      if(mode === "status" && !status) throw Error("Pilih status baru.");
       const a: StaffAction =
         mode === "review"
           ? { kind: "review", note }
           : mode === "request"
             ? { kind: "request", questions: qs, note }
-            : { kind: "status", status, note };
+            : { kind: "status", status: status as Complaint["status"], note };
       const next = staffAction(c, a);
       if (next.audit?.[0])
         next.audit[0].actor =
@@ -52,6 +51,7 @@ export function CaseActionPanel({
             : "Status dan pesan publik diperbarui.",
       );
       setError("");
+      setStatus("");
       setNote("");
       setConfirm(false);
     } catch (e) {
@@ -146,16 +146,17 @@ export function CaseActionPanel({
             )}
             {mode === "status" && (
               <label className={classes("staff-label")}>
-                Status berikutnya
+                Status sekarang: {c.status} → Pilih status baru
                 <select
                   aria-label="Status berikutnya"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as Complaint["status"])}
                 >
+                  <option value="">Pilih status baru</option>
                   {["Sedang diperiksa", "Dalam tindak lanjut", "Ditutup"].map((s) => (
                     <option
                       key={s}
-                      disabled={c.status === "Diterima" && s !== "Sedang diperiksa"}
+                      disabled={c.status === s || (c.status === "Diterima" && s !== "Sedang diperiksa")}
                     >
                       {s}
                     </option>
@@ -164,7 +165,7 @@ export function CaseActionPanel({
               </label>
             )}
             <label className={classes("staff-label")}>
-              {mode === "status" ? "Pesan untuk pelapor" : "Catatan internal review"}
+              {mode === "status" ? "Alasan perubahan (terlihat oleh pelapor)" : "Catatan internal review"}
               <textarea
                 value={note}
                 maxLength={2000}

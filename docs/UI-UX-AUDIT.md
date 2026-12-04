@@ -1,5 +1,7 @@
 # Audit UI/UX POLA
 
+**Verifikasi akhir redesign formal (menggantikan checkpoint sementara di bawah):** TypeScript dan build Vite lulus; 12/12 unit dan 36/36 Playwright lulus. Pada 14 kombinasi peran/halaman, axe tidak mendeteksi pelanggaran. Semua 112 pengukuran viewport bebas luapan horizontal dokumen; paragraf chat 551,72 px pada desktop 1920 px. Bukti: `artifacts/integrated-5291/POLA-integrated-evidence.zip`. Pembaca layar manual dan otorisasi server tidak diuji.
+
 Tanggal: 3 Desember 2026. Cakupan: frontend demo portal `/user` dan workspace `/admin`, dibandingkan PRD versi 2.0 serta proposal utama revisi 2 Desember 2026. Penilaian ini bukan sertifikasi aksesibilitas, keamanan backend, ataupun validasi layanan nyata.
 
 ## Hasil review dan perbaikan
@@ -52,6 +54,19 @@ Backend, autentikasi, penyimpanan privat, sinkronisasi lintas tab, kebijakan ret
 Format check, build TypeScript/Vite dan 7 unit tests lulus. Seluruh 23 tes browser lulus dalam 39,9 detik setelah perbaikan menu mobile dan race fokus. Screenshot admin dan mobile diperiksa visual. Dua tes motion memeriksa keyboard/reduced motion dan penutupan dialog. Vitest diperbarui ke 5.1.2; npm melaporkan 0 kerentanan pada instalasi dependency terakhir. Ini hasil pemindaian saat itu, bukan jaminan keamanan menyeluruh.
 
 Skill desain/motion MIT terpasang project-local dengan revision pin; lihat SKILLS.md. Source diformat dan workspace IDE disertakan.
+
+## QA brief formal — 4 Desember 2026 WIB (checkpoint, bukan persetujuan final)
+
+| Skenario | Hasil | Bukti |
+|---|---|---|
+| Baseline mulai pada `d9bd8ca` | Lulus | `npm test`: 12/12, 2 file. Typecheck dan build berhasil (1.654 modul). Playwright lokal: 36 lulus, 0 gagal/dilewati/flaky, 70,8 detik; keluaran reporter di `qa-formal/baseline.json` (didahului banner npm). |
+| Build saat perubahan portal/workspace berlangsung | Gagal pada checkpoint | TypeScript: `CaseQueuePage.tsx` baris 109, 127, 210 (TS1005/TS1381). Hasil ini bukan status build setelah seluruh edit selesai. |
+| Responsif dan axe setelah perubahan | Belum tervalidasi | Probe `tests/formal-probe.mjs` pada `127.0.0.1:5187` menemui `vite-error-overlay`; login antrean timeout 30 detik. Abaikan screenshot dan `qa-formal/layout.json` dari percobaan ini: pengukuran overlay bukan pengukuran UI. |
+| Verifikasi akhir | Belum diuji | Perlu mengulang typecheck/build/unit/E2E dan matriks viewport pada revisi stabil; screen reader manual dan zoom browser nyata belum diperiksa. |
+
+## Checkpoint integrasi — 4 Desember 2026 WIB
+
+`npm run typecheck` lulus. `npm run build` lulus (1.654 modul, 2,12 detik). `npm test`: 12/12 lulus dalam 2 file. Playwright lokal: 28/36 lulus, 8 gagal dalam 3,3 menit. Tiga ukuran desktop masih mencari tombol lama `Buka aduan sebelumnya`; UI menyediakan tautan `Lacak aduan`. Empat skenario tidak menemukan tautan detail kasus dan satu filter `Diterima` menghasilkan nol baris alih-alih satu. Ini bukan persetujuan akhir untuk alur tiga peran.
 
 ## Update V4 — 3 Desember 2026
 

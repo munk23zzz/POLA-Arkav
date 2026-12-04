@@ -12,7 +12,7 @@ export function CaseTable({ visible }: { visible: Complaint[] }) {
           <tr>
             <th>Aduan</th>
             <th>Status</th>
-            <th>Bukti &amp; kelengkapan</th>
+            <th>Waktu masuk</th>
             <th>Penanggung jawab</th>
             <th>
               <span className={classes("sr-only")}>Aksi</span>
@@ -30,25 +30,10 @@ export function CaseTable({ visible }: { visible: Complaint[] }) {
                 <Badge status={r.status} />
               </td>
               <td>
-                {(() => {
-                  const photos = r.draft.photos.length;
-                  const extra = (r.responses?.length || 0) + (r.supplements?.length || 0);
-                  if (!photos && !extra) {
-                    return <span className={classes("staff-none")}>Tanpa bukti</span>;
-                  }
-                  return (
-                    <>
-                      <span>{photos ? `${photos} foto` : "Tanpa foto"}</span>
-                      <small>{extra ? `${extra} kelengkapan` : "Tanpa kelengkapan"}</small>
-                    </>
-                  );
-                })()}
+                {r.events.find(e => /^Aduan (demo )?diterima$/i.test(e.title))?.date ?? "Tidak tersedia"}
               </td>
               <td>
-                <span className={classes("staff-owner")}>
-                  {(r.assignee ?? "Nadia").slice(0, 2).toUpperCase()}
-                </span>{" "}
-                {r.assignee ?? "Nadia"}
+                {r.assignee || "Belum ditugaskan"}
               </td>
               <td>
                 <NavLink

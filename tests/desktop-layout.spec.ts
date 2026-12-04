@@ -40,8 +40,8 @@ for (const [width, height] of [
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     ).toBe(true);
-    for (const name of ["Mulai bercerita", "Buka aduan sebelumnya"]) {
-      const cta = page.getByRole("button", { name, exact: true });
+    for (const name of ["Mulai bercerita", "Lacak aduan"]) {
+      const cta = page.getByRole(name === "Lacak aduan" ? "link" : "button", { name, exact: true });
       await expect(cta).toBeVisible();
       const r = await cta.boundingBox();
       expect(r).not.toBeNull();

@@ -8,15 +8,15 @@ const personas = [
   {
     name: "Standar",
     Icon: HeartHandshake,
-    note: "Nada tenang, bahasa sederhana, tanpa karakter.",
+    note: "Ikon pendamping tanpa karakter.",
   },
   {
     name: "Ilustrasi",
     Icon: Flower2,
-    note: "Nada lembut dengan gambar garis sederhana.",
+    note: "Gambar bunga bergaris sederhana.",
   },
-  { name: "Robot", Icon: Bot, note: "Bahasa ringkas dan netral." },
-  { name: "Hewan", Icon: Cat, note: "Nada hangat dengan tokoh hewan." },
+  { name: "Robot", Icon: Bot, note: "Ikon robot." },
+  { name: "Hewan", Icon: Cat, note: "Ikon kucing." },
 ];
 
 export function PersonalizationPage() {
@@ -25,7 +25,7 @@ export function PersonalizationPage() {
   return (
     <div className={classes("content-shell narrow")}>
       <Eyebrow>Cara bercerita</Eyebrow>
-      <h1>Pilih teman visual untuk bercerita.</h1>
+      <h1>Personalisasi</h1>
       <p className={classes("page-lead")}>
         Pilih tampilan yang terasa nyaman. Semua pilihan memakai asisten demo yang sama —
         bukan manusia, bukan tenaga profesional.
@@ -56,8 +56,8 @@ export function PersonalizationPage() {
         Kurangi gerakan antarmuka
       </label>
       <p className={classes("article-note")}>
-        Boleh melewati langkah ini. Cerita tetap milik Anda dan belum menjadi aduan sebelum
-        Anda meninjau serta mengirimnya.
+        Boleh melewati langkah ini. Cerita tetap milik Anda dan belum menjadi aduan
+        sebelum Anda meninjau serta mengirimnya.
       </p>
       <div className={classes("actions")}>
         <button className={classes("primary")} onClick={() => nav("/user/chat")}>

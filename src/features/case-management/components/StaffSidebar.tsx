@@ -20,7 +20,7 @@ export function StaffSidebar({
   leave: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  const { role, setRole } = useSessionState();
+  const { role } = useSessionState();
   return (
     <aside
       className={classes("staff-sidebar")}
@@ -35,7 +35,7 @@ export function StaffSidebar({
       <div className={classes("staff-workspace-name")}>
         <ShieldCheck size={20} />
         <span>
-          Ruang petugas<small>Unit pendampingan</small>
+          Ruang kerja<small>Unit pendampingan</small>
         </span>
       </div>
       <button
@@ -63,6 +63,7 @@ export function StaffSidebar({
           ? [
               ["pengguna", "Pengguna"],
               ["pengaturan", "Pengaturan"],
+              ["audit","Jejak administratif"],
             ]
           : [
               ...(role === "supervisor"
@@ -82,16 +83,7 @@ export function StaffSidebar({
             {label}
           </NavLink>
         ))}
-        <a href="/user" target="_blank" rel="noreferrer">Buka portal pelapor ↗</a>
       </nav>
-      <div className={classes("staff-sidebar-note")}>
-        <LockKeyhole size={20} />
-        <p>
-          Review dengan cermat.
-          <br />
-          Keputusan tetap pada manusia.
-        </p>
-      </div>
       <div className={classes("staff-person")}>
         <span>{staffName[role].initials}</span>
         <div>

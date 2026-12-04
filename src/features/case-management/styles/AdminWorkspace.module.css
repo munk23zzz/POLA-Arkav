@@ -571,9 +571,9 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-badge.green {
-  background: var(--success-wash);
-  border-color: color-mix(in srgb, var(--success) 30%, transparent);
-  color: var(--success);
+  background: #e8f5ed;
+  border-color: #a5c8b0;
+  color: #215638;
 }
 
 .staff-owner {

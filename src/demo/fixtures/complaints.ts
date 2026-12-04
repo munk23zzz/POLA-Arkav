@@ -7,6 +7,7 @@ export const DEMO_CODE = "CERITA-DEMO-2026";
 export function fixture(): Complaint {
   return {
     reference: DEMO_REFERENCE,
+    assignee: "Nadia",
     code: DEMO_CODE,
     draft: {
       ...fresh(),

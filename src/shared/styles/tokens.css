@@ -1,51 +1,51 @@
 :root {
-  font-family: Inter, Inter, system-ui, sans-serif;
-  color: #202638;
-  background: #fff;
+  font-family: var(--display);
+  color: var(--ink);
+  background: var(--paper);
   font-synthesis: none;
-  --navy: #3a3560;
-  --muted: #665f82;
-  --border: #dad2ee;
-  --lavender: #f1edfb;
+  --navy: var(--ink);
+  --muted: var(--ink-soft);
+  --border: #D5D4DD;
+  --lavender: var(--surface-3);
   --maroon: #a8556e;
   /* Quiet Confidence v2 — lihat docs/REFERENSI-VISUAL-V4.md */
-  --ink: #3a3560;
-  --ink-soft: #665f82;
-  --accent: #a8556e;
-  --brand: #6f5bc7;
-  --brand-strong: #5d4ab3;
+  --ink: #28263A;
+  --ink-soft: #575667;
+  --accent: #903A56;
+  --brand: #5746A6;
+  --brand-strong: #433581;
   --safe: #0f5f5a;
   --gold: #c7a96b;
-  --paper: #faf8fd;
-  --paper-deep: #f1ecfa;
-  --hairline: #e9e4f4;
-  --display: "POLA Display", Georgia, "Times New Roman", serif;
-  --r-field: 10px;
-  --r-card: 16px;
-  --r-panel: 22px;
-  --shadow-card: 0 1px 2px rgb(58 53 96 / 5%), 0 16px 40px rgb(58 53 96 / 6%);
+  --paper: #F8F8FB;
+  --paper-deep: #EFEFF4;
+  --hairline: var(--border-soft);
+  --display: "Source Sans 3", system-ui, sans-serif;
+  --r-field: 8px;
+  --r-card: 10px;
+  --r-panel: 10px;
+  --shadow-card: none;
   /* Token semantik — dipakai seluruh halaman user & admin */
-  --text: #332e56;
-  --ink-deep: #332e56;
-  --ink-mute: #6f6889;
-  --ink-faint: #aba4c2;
-  --surface: #fff;
-  --surface-2: #f7f4fe;
-  --surface-3: #efeafa;
+  --text: var(--ink);
+  --ink-deep: #222131;
+  --ink-mute: #605F70;
+  --ink-faint: #696878;
+  --surface: #FFFFFF;
+  --surface-2: #F5F5F8;
+  --surface-3: #EFECF9;
   --surface-sunken: #e7e1f5;
-  --border-soft: #e7e2f3;
-  --border: #dad2ee;
-  --border-strong: #c7bddf;
-  --plum: #6a57be;
+  --border-soft: #E1E0E7;
+  --border: #D5D4DD;
+  --border-strong: #AAA9B6;
+  --plum: var(--brand);
   --plum-soft: #b7a9e8;
-  --plum-wash: #f1edfb;
+  --plum-wash: var(--surface-3);
   --success: #3f7a5c;
   --success-wash: #e9f3ed;
   --info: #4c6fa6;
   --danger-border: #e6c9d5;
   --danger-wash: #fdf3f6;
   --r-sm: 8px;
-  --r-md: 12px;
+  --r-md: 8px;
 }
 
 html[data-reduce-motion="true"] *,
@@ -72,7 +72,7 @@ html[data-reduce-motion="true"] *::after {
   --prose-max: 68ch;
   --section-gap: clamp(48px, 6vw, 88px);
 
-  --type-hero: clamp(44px, 5vw, 80px);
+  --type-hero: clamp(36px, 4vw, 48px);
   --type-h1: clamp(32px, 3.2vw, 42px);
   --type-h2: clamp(22px, 2vw, 28px);
   --type-h3: 18px;
@@ -87,7 +87,7 @@ html[data-reduce-motion="true"] *::after {
 
   --dur-instant: 120ms;
   --dur-fast: 160ms;
-  --dur-base: 220ms;
+  --dur-base: 180ms;
   --dur-slow: 320ms;
   --dur-reveal: 420ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);

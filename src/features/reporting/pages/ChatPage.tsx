@@ -10,7 +10,6 @@ import {
   ArrowUpRight,
   ImagePlus,
   MessageCircle,
-  Sparkles,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -184,7 +183,11 @@ export function Chat({
           </div>
         </div>
         <div className={classes("chat-notice")}>
-          Kirim pesan belum mendaftarkan aduan. Anda dapat meninjau sebelum mengirim.
+          {busy
+            ? "Menunggu respons simulasi…"
+            : !draft.story.trim()
+              ? "Tulis dan kirim satu pesan untuk membuka tinjauan aduan."
+              : "Kirim pesan belum mendaftarkan aduan. Anda dapat meninjau sebelum mengirim."}
         </div>
         <div
           ref={scrollRef}
@@ -285,6 +288,8 @@ export function Chat({
           )}
           <div className={classes("suggestions")}>
             {!busy &&
+              !fail &&
+              step >= 0 &&
               [...chips, ...(step >= 0 && step < 4 ? ["Lewati pertanyaan"] : [])].map(
                 (c) => (
                   <button key={c} onClick={() => send(c)}>
